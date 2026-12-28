@@ -103,10 +103,10 @@ app.post("/upload", upload.single("bill"), async (req, res) => {
 /* ================= MYSQL (RDS) CONFIG ================= */
 
 const db = mysql.createConnection({
-    host: "new-db.c2f0eywyycdf.us-east-1.rds.amazonaws.com",
-    user: "admin",
-    password: "12345678",
-    database: "new-db"
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
 
 // Connect Database
